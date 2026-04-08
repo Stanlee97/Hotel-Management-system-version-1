@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stan Hotel — Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  LOGIN SCREEN                                               -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-box">
+    <div style="text-align:center;margin-bottom:32px">
+      <div style="font-size:52px;margin-bottom:10px">🏨</div>
+      <h1 style="font-size:28px;font-weight:700;color:#f1f5f9;letter-spacing:-1px">Stan Palace Hotel</h1>
+      <p style="color:#64748b;font-size:14px;margin-top:4px">Management System • Lagos, Nigeria</p>
+    </div>
+    <div class="login-card">
+      <div class="form-group">
+        <label class="label">Email Address</label>
+        <input class="input" type="email" id="login-email" placeholder="Enter your email" />
+      </div>
+      <div class="form-group">
+        <label class="label">Password</label>
+        <input class="input" type="password" id="login-password" placeholder="Enter your password" />
+      </div>
+      <div id="login-error" class="alert-danger hidden"></div>
+      <button class="btn btn-primary w-full" style="padding:12px;font-size:15px;justify-content:center" id="login-btn" onclick="doLogin()">
+        Sign In
+      </button>
+    </div>
+    <div class="demo-accounts">
+      <p style="font-size:10px;color:#475569;font-weight:700;margin-bottom:10px;text-transform:uppercase;letter-spacing:1px">Demo Accounts — click to fill</p>
+      <button class="demo-account-btn" onclick="fillDemo('admin@grandpalace.ng','admin123')"><span style="font-size:16px">👑</span><div><div style="font-size:12px;color:#e2e8f0;font-weight:500">Super Admin</div><div style="font-size:10px;color:#64748b">admin@grandpalace.ng</div></div></button>
+      <button class="demo-account-btn" onclick="fillDemo('reception@grandpalace.ng','recep123')"><span style="font-size:16px">🛎️</span><div><div style="font-size:12px;color:#e2e8f0;font-weight:500">Receptionist</div><div style="font-size:10px;color:#64748b">reception@grandpalace.ng</div></div></button>
+      <button class="demo-account-btn" onclick="fillDemo('chef@grandpalace.ng','chef123')"><span style="font-size:16px">👨‍🍳</span><div><div style="font-size:12px;color:#e2e8f0;font-weight:500">Chef</div><div style="font-size:10px;color:#64748b">chef@grandpalace.ng</div></div></button>
+      <button class="demo-account-btn" onclick="fillDemo('bar@grandpalace.ng','bar123')"><span style="font-size:16px">🍸</span><div><div style="font-size:12px;color:#e2e8f0;font-weight:500">Bartender</div><div style="font-size:10px;color:#64748b">bar@grandpalace.ng</div></div></button>
+      <button class="demo-account-btn" onclick="fillDemo('house@grandpalace.ng','house123')"><span style="font-size:16px">🧹</span><div><div style="font-size:12px;color:#e2e8f0;font-weight:500">Housekeeping</div><div style="font-size:10px;color:#64748b">house@grandpalace.ng</div></div></button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  MAIN APP SHELL                                             -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="app" class="hidden">
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+    <div class="logo-wrap">
+      <div class="logo-name"><span style="font-size:22px">🏨</span>Stan</div>
+      <div class="logo-sub">Hotel Management</div>
+    </div>
+    <nav id="sidebar-nav"></nav>
+    <div class="user-section">
+      <div class="user-card">
+        <div class="user-avatar" id="user-avatar"></div>
+        <div style="min-width:0">
+          <div class="user-name" id="user-display-name"></div>
+          <div class="user-role" id="user-display-role"></div>
+        </div>
+      </div>
+      <button class="btn btn-ghost w-full" style="font-size:12px;justify-content:center" onclick="doLogout()">Sign out</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div id="main">
+    <header id="topbar">
+      <button id="hamburger-btn" class="hamburger-btn" onclick="toggleSidebar()" title="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <h1 id="page-title">Dashboard</h1>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="topbar-badge" id="topbar-badge"></span>
+        <span style="font-size:11px;color:#475569" id="topbar-date"></span>
+      </div>
+    </header>
+    <div id="content"></div>
+  </div>
+</div>
+
+<div id="sidebar-overlay" class="hidden" onclick="toggleSidebar()"></div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOnBg(event)">
+  <div class="modal" id="modal-box">
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
