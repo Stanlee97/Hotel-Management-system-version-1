@@ -26,7 +26,7 @@ The application comes with demo accounts for testing:
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/yourusername/grand-palace-hotel.git
+   git clone https://github.com/stanlee97/grand-palace-hotel.git
    cd grand-palace-hotel
    ```
 
